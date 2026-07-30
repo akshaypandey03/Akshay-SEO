@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — SEO Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1120;
+    --bg-soft: #111A2E;
+    --bg-card: #141F38;
+    --text: #E8E6DF;
+    --text-dim: #93A0B8;
+    --text-faint: #5C6785;
+    --accent-green: #3ECF8E;
+    --accent-amber: #D9A441;
+    --accent-blue: #4A7FE8;
+    --border: rgba(232,230,223,0.09);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Manrope', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background:var(--accent-green); color:var(--bg); }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-green);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--accent-green);
+    box-shadow:0 0 0 3px rgba(62,207,142,0.15);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(11,17,32,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:-0.01em;
+  }
+  .logo span{ color:var(--accent-green); }
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:14.5px;
+    color:var(--text-dim);
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:9px 18px;
+    border:1px solid var(--accent-green);
+    border-radius:3px;
+    color:var(--accent-green);
+    transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{ background:var(--accent-green); color:var(--bg); }
+  .nav-toggle{ display:none; background:none; border:0; color:var(--text); font-size:22px; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 110px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+  }
+  h1{
+    font-size:clamp(34px, 4.4vw, 54px);
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    margin:20px 0 22px;
+    font-weight:800;
+  }
+  h1 .hl{ color:var(--accent-green); }
+  .hero p.lede{
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary, .btn-ghost{
+    font-family:var(--mono);
+    font-size:14px;
+    padding:14px 24px;
+    border-radius:3px;
+    display:inline-block;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{
+    background:var(--accent-green);
+    color:var(--bg);
+    font-weight:700;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--text-faint); transform:translateY(-2px); }
+
+  .stat-strip{
+    display:flex;
+    gap:40px;
+    margin-top:52px;
+    flex-wrap:wrap;
+  }
+  .stat-strip div{ font-family:var(--mono); }
+  .stat-strip .num{ font-size:26px; font-weight:700; color:var(--accent-green); }
+  .stat-strip .label{ font-size:12px; color:var(--text-faint); margin-top:4px; }
+
+  /* ---------- SIGNATURE: SERP RANK CLIMB WIDGET ---------- */
+  .serp-card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:0;
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .serp-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 18px;
+    border-bottom:1px solid var(--border);
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+  }
+  .serp-bar .dot{ width:8px; height:8px; border-radius:50%; background:var(--text-faint); opacity:.4; }
+  .serp-body{ padding:26px 26px 8px; }
+  .serp-query{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-dim);
+    margin-bottom:18px;
+  }
+  .serp-query b{ color:var(--text); font-weight:500; }
+
+  .rank-display{
+    display:flex;
+    align-items:flex-end;
+    gap:16px;
+    margin-bottom:22px;
+  }
+  .rank-number{
+    font-family:var(--mono);
+    font-size:64px;
+    font-weight:700;
+    line-height:0.9;
+    color:var(--accent-green);
+    font-variant-numeric:tabular-nums;
+  }
+  .rank-meta{ padding-bottom:8px; }
+  .rank-meta .from{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    text-decoration:line-through;
+  }
+  .rank-meta .to{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--accent-green);
+  }
+
+  .rank-track{
+    height:60px;
+    position:relative;
+    margin-bottom:10px;
+  }
+  .rank-track svg{ width:100%; height:100%; display:block; }
+  .rank-path{
+    fill:none;
+    stroke:var(--accent-green);
+    stroke-width:2;
+    stroke-dasharray:400;
+    stroke-dashoffset:400;
+    transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.3,1);
+  }
+  .serp-card.in-view .rank-path{ stroke-dashoffset:0; }
+
+  .serp-result{
+    border-top:1px solid var(--border);
+    padding:16px 26px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .serp-result .url{ font-family:var(--mono); font-size:12px; color:var(--accent-green); }
+  .serp-result .title{ font-size:15px; color:var(--accent-blue); font-weight:600; }
+  .serp-result .desc{ font-size:12.5px; color:var(--text-faint); }
+  .serp-result .badge{
+    align-self:flex-start;
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    background:rgba(62,207,142,0.12);
+    color:var(--accent-green);
+    padding:3px 8px;
+    border-radius:3px;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:100px 0; border-top:1px solid var(--border); }
+  .section-head{ max-width:620px; margin-bottom:56px; }
+  .section-head h2{
+    font-size:clamp(26px,3vw,36px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin-top:14px;
+  }
+  .section-head p{ color:var(--text-dim); margin-top:14px; font-size:15.5px; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .service{
+    background:var(--bg-soft);
+    padding:32px 26px;
+  }
+  .service .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent-amber);
+    letter-spacing:0.08em;
+  }
+  .service h3{ font-size:18px; margin:14px 0 10px; font-weight:700; }
+  .service p{ font-size:13.5px; color:var(--text-dim); }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+  }
+  .process-step{ position:relative; padding-top:20px; }
+  .process-step .idx{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent-green);
+    border:1px solid var(--border);
+    width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    margin-bottom:18px;
+  }
+  .process-step h3{ font-size:16.5px; margin-bottom:8px; font-weight:700; }
+  .process-step p{ font-size:13.5px; color:var(--text-dim); }
+  .process-step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:37px; left:calc(100% + 4px);
+    width:20px; height:1px;
+    background:var(--border);
+    display:none;
+  }
+  @media(min-width:900px){
+    .process-step:not(:last-child)::after{ display:block; }
+  }
+
+  /* ---------- RESULTS / CASE STUDIES ---------- */
+  .cases{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .case{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:28px;
+  }
+  .case .client{ font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em; }
+  .case h3{ font-size:18px; margin:10px 0 16px; font-weight:700; }
+  .case .metric-row{ display:flex; gap:22px; margin-bottom:16px; }
+  .case .metric .num{ font-family:var(--mono); font-size:22px; font-weight:700; color:var(--accent-green); }
+  .case .metric .label{ font-family:var(--mono); font-size:10.5px; color:var(--text-faint); margin-top:2px; }
+  .case p.copy{ font-size:13.5px; color:var(--text-dim); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .testimonial{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:28px;
+    background:var(--bg-soft);
+  }
+  .testimonial p{ font-size:14.5px; color:var(--text); margin-bottom:20px; }
+  .testimonial .who{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+  .testimonial .who b{ color:var(--accent-amber); font-weight:500; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .contact-list{ margin-top:28px; }
+  .contact-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14.5px;
+  }
+  .contact-list li span:first-child{ color:var(--text-faint); font-family:var(--mono); font-size:12.5px; }
+  .contact-list li a:hover{ color:var(--accent-green); }
+
+  form{ display:flex; flex-direction:column; gap:14px; }
+  form input, form textarea{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:14px 16px;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:14.5px;
+  }
+  form textarea{ min-height:110px; resize:vertical; }
+  form input:focus, form textarea:focus{ outline:2px solid var(--accent-green); outline-offset:1px; }
+  form button{
+    font-family:var(--mono);
+    background:var(--accent-green);
+    color:var(--bg);
+    border:none;
+    padding:15px;
+    border-radius:5px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  form button:hover{ transform:translateY(-2px); }
+
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px 0;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ---------- PROJECTS ---------- */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.project{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    transition:.3s ease;
+}
+
+.project:hover{
+    transform:translateY(-8px);
+    border-color:var(--accent-green);
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+.project-image{
+    width:100%;
+    height:220px;
+    overflow:hidden;
+}
+
+.project-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.project:hover img{
+    transform:scale(1.05);
+}
+
+.project-content{
+    padding:24px;
+}
+
+.project-category{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent-amber);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+
+.project h3{
+    margin:12px 0;
+    font-size:22px;
+    font-weight:700;
+}
+
+.project p{
+    color:var(--text-dim);
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.project-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.project-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent-green);
+}
+
+.project-link{
+    font-family:var(--mono);
+    color:var(--accent-green);
+    font-size:13px;
+}
+
+.project-link:hover{
+    color:#fff;
+}
+
+@media(max-width:960px){
+    .projects{
+        grid-template-columns:1fr;
+    }
+}
+
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .process{ grid-template-columns:repeat(2,1fr); }
+    .cases{ grid-template-columns:1fr; }
+    .testimonials{ grid-template-columns:1fr; }
+    .contact-wrap{ grid-template-columns:1fr; }
+  }
+  @media(max-width:640px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .services-grid{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .stat-strip{ gap:26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">akshay<span>/</span>pandey<span>.seo</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a free audit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Available for new projects</span>
+      <h1>I move sites from<br>page three to the<br><span class="hl">top of search.</span></h1>
+      <p class="lede">Technical SEO, content strategy, and link building for teams who are tired of guessing why their rankings won't move. Ten years, one focus: organic growth you can trace to revenue.</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn-primary">Get a free audit →</a>
+        <a href="#results" class="btn-ghost">See the results</a>
+      </div>
+      <div class="stat-strip">
+        <div><div class="num">180+</div><div class="label">SITES AUDITED</div></div>
+        <div><div class="num">340%</div><div class="label">AVG. ORGANIC LIFT</div></div>
+        <div><div class="num">9.2yrs</div><div class="label">IN SEARCH</div></div>
+      </div>
+    </div>
+
+    <div class="serp-card" id="serpCard">
+      <div class="serp-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span style="margin-left:6px;">search results — "commercial roofing austin"</span>
+      </div>
+      <div class="serp-body">
+        <div class="serp-query">Ranking for <b>"commercial roofing austin"</b></div>
+        <div class="rank-display">
+          <div class="rank-number" id="rankNumber">47</div>
+          <div class="rank-meta">
+            <div class="from">was #47</div>
+            <div class="to">↑ now #1</div>
+          </div>
+        </div>
+        <div class="rank-track">
+          <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+            <path class="rank-path" d="M0,50 C60,52 100,55 140,44 C180,33 200,20 240,16 C280,12 320,8 400,4" />
+          </svg>
+        </div>
+      </div>
+      <div class="serp-result">
+        <span class="url">acmeroofing.com › commercial-roofing-austin</span>
+        <span class="title">Commercial Roofing Austin | Licensed &amp; Insured — Acme</span>
+        <span class="desc">Full tear-off, coatings, and emergency repair for Austin commercial properties. Free estimates, 24/7 dispatch.</span>
+        <span class="badge">6 months to #1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What I do</span>
+      <h2>Four levers. Pulled in the right order.</h2>
+      <p>Most sites don't need more tactics — they need the right ones, sequenced correctly. Here's where I usually start.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <span class="tag">01 — FOUNDATION</span>
+        <h3>Technical SEO Audits</h3>
+        <p>Crawl budget, indexation, Core Web Vitals, and structured data. I find what's silently capping your rankings.</p>
+      </div>
+      <div class="service">
+        <span class="tag">02 — DEMAND</span>
+        <h3>Keyword &amp; Content Strategy</h3>
+        <p>Search-intent mapping and content briefs that target what buyers actually type, not just what sounds good.</p>
+      </div>
+      <div class="service">
+        <span class="tag">03 — AUTHORITY</span>
+        <h3>Link Building &amp; Digital PR</h3>
+        <p>Earned links from sites your industry already trusts. No link farms, no shortcuts that age badly.</p>
+      </div>
+      <div class="service">
+        <span class="tag">04 — REACH</span>
+        <h3>Local &amp; Multi-Location SEO</h3>
+        <p>Google Business Profile optimization and location-page architecture for businesses that compete block by block.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How an engagement runs</span>
+      <h2>A four-step process, repeated monthly</h2>
+      <p>SEO compounds. This is the cycle that keeps it compounding instead of plateauing after month two.</p>
+    </div>
+    <div class="process">
+      <div class="process-step">
+        <div class="idx">01</div>
+        <h3>Audit &amp; benchmark</h3>
+        <p>Full technical and content audit against your three closest ranking competitors.</p>
+      </div>
+      <div class="process-step">
+        <div class="idx">02</div>
+        <h3>Prioritize by impact</h3>
+        <p>Every fix ranked by estimated traffic impact versus effort — no busywork.</p>
+      </div>
+      <div class="process-step">
+        <div class="idx">03</div>
+        <h3>Ship &amp; monitor</h3>
+        <p>Changes go live, tracked against a rank-and-traffic baseline set on day one.</p>
+      </div>
+      <div class="process-step">
+        <div class="idx">04</div>
+        <h3>Report &amp; re-plan</h3>
+        <p>Monthly report in plain language, then the next month's priorities are set.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Case studies</span>
+      <h2>Results clients can point to on a P&amp;L</h2>
+      <p>A sample of engagements. Full reports and screenshots available on request.</p>
+    </div>
+    <div class="cases">
+      <div class="case">
+        <div class="client">B2B SaaS — Series A</div>
+        <h3>From 4k to 61k monthly visits</h3>
+        <div class="metric-row">
+          <div class="metric"><div class="num">+1,425%</div><div class="label">ORGANIC TRAFFIC</div></div>
+          <div class="metric"><div class="num">11mo</div><div class="label">TIMEFRAME</div></div>
+        </div>
+        <p class="copy">Rebuilt the information architecture around buyer-intent keywords and closed 340 pages of duplicate content.</p>
+      </div>
+      <div class="case">
+        <div class="client">Regional Home Services</div>
+        <h3>#1 in 14 of 18 service areas</h3>
+        <div class="metric-row">
+          <div class="metric"><div class="num">+212%</div><div class="label">CALL VOLUME</div></div>
+          <div class="metric"><div class="num">7mo</div><div class="label">TIMEFRAME</div></div>
+        </div>
+        <p class="copy">Rebuilt location-page templates and ran a citation cleanup across 40+ directories.</p>
+      </div>
+      <div class="case">
+        <div class="client">DTC E-commerce Brand</div>
+        <h3>Recovered from a core update hit</h3>
+        <div class="metric-row">
+          <div class="metric"><div class="num">+88%</div><div class="label">REVENUE FROM ORGANIC</div></div>
+          <div class="metric"><div class="num">4mo</div><div class="label">TIMEFRAME</div></div>
+        </div>
+        <p class="copy">Diagnosed a thin-content penalty, consolidated 900 product pages, and rebuilt category page depth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="projects">
+    <div class="wrap">
+
+        <div class="section-head">
+            <span class="eyebrow">Portfolio</span>
+            <h2>Featured SEO Projects</h2>
+            <p>
+                Websites I've helped grow through Technical SEO,
+                Content Strategy, and Organic Search.
+            </p>
+        </div>
+
+        <div class="projects">
+
+            <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/AndamanIsland.in.png" alt="AndamanIsland.in">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        Tourism SEO
+                    </div>
+
+                    <h3>AndamanIsland.in</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.andamanisland.in/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/My Tour Plans.png" alt="My Tour Plans">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        Tourism SEO
+                    </div>
+
+                    <h3>My Tour Plans</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.mytourplans.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+            
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/Maldives Islands Resorts.png" alt="Maldives Islands Resorts">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        Tourism SEO
+                    </div>
+
+                    <h3>Maldives Islands Resorts</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.maldivesislandsresorts.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+            
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/Andaman Island Travels.png" alt="Andaman Island Travels">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        Tourism SEO
+                    </div>
+
+                    <h3>Andaman Island Travels</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.andamanislands.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/Havelock Island Beach Resort.png" alt="Havelock Island Beach Resort">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        Tourism SEO
+                    </div>
+
+                    <h3>Havelock Island Beach Resort</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.havelockislandbeachresort.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+            
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/Dive Andaman.png" alt="Dive Andaman">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        Tourism SEO
+                    </div>
+
+                    <h3>Dive Andaman</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.diveandaman.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+        
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Amalfimart.png" alt="Amalfi Mart">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        SEO
+                    </div>
+
+                    <h3>Amalfi Mart </h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.amalfimart.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+        
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/Advanceaitechnology.png" alt="Advance AI Technology">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        SEO
+                    </div>
+
+                    <h3>Advance AI Technology</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://advanceaitechnology.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+            
+        <article class="project">
+
+                <div class="project-image">
+                    <img src="./Images/Hostel Nemo.png" alt="Hostel Nemo">
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        SEO
+                    </div>
+
+                    <h3>Nemo Hostel</h3>
+
+                    <p>
+                        Increased organic visibility through technical SEO,
+                        destination content optimization and internal linking.
+                    </p>
+
+                    <div class="project-footer">
+
+                        <span class="project-tag">
+                            Technical SEO
+                        </span>
+
+                        <a class="project-link"
+                           href="https://www.hostelnemo.com/"
+                           target="_blank">
+                            View Project →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>    
+
+        </div>
+
+    </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What clients say</span>
+      <h2>No jargon, just what happened</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"First SEO consultant who explained why, not just what. Traffic doubled before we'd even finished implementing everything."</p>
+        <div class="who"><b>Priya M.</b> — Head of Growth, SaaS</div>
+      </div>
+      <div class="testimonial">
+        <p>"We'd been burned by an agency before. This was the opposite — a clear plan, monthly proof it was working."</p>
+        <div class="who"><b>Daniel K.</b> — Owner, Home Services Co.</div>
+      </div>
+      <div class="testimonial">
+        <p>"Walked us through the algorithm hit calmly, fixed the real cause, and had us back above pre-penalty traffic in a quarter."</p>
+        <div class="who"><b>Sarah T.</b> — Marketing Director, DTC Brand</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <span class="eyebrow">Let's talk</span>
+        <h2 style="font-size:32px; font-weight:800; margin-top:14px;">Get a free 20-minute audit</h2>
+        <p style="color:var(--text-dim); margin-top:14px; font-size:15.5px; max-width:420px;">I'll pull your top 10 pages, flag the three biggest issues holding you back, and tell you honestly whether SEO is even your best channel right now.</p>
+        <ul class="contact-list">
+          <li><span>EMAIL</span><a href="mailto:hello@alexrivera.seo">akshaypandey03@gmail.com
+          </a></li>
+          <li><span>LOCATION</span><span>Remote — works with clients worldwide</span></li>
+          <li><span>RESPONSE TIME</span><span>Within 1 business day</span></li>
+        </ul>
+      </div>
+      <form id="auditForm">
+        <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
+        <input type="hidden" name="subject" value="New SEO audit request">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Work email" required>
+        <input type="text" name="website" placeholder="Website URL" required>
+        <textarea name="message" placeholder="What's going on with your rankings?"></textarea>
+        <button type="submit" id="submitBtn">Request my free audit →</button>
+        <p id="formStatus" style="font-family:var(--mono); font-size:12.5px; color:var(--text-dim); display:none;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Alex Rivera. SEO Strategy &amp; Technical Audits.</span>
+  <span>Built with intent, not templates.</span>
+</footer>
+
+<script>
+  // Mobile nav toggle placeholder (extend as needed)
+  // Animate the SERP rank-climb signature when it scrolls into view
+  const serpCard = document.getElementById('serpCard');
+  const rankNumber = document.getElementById('rankNumber');
+
+  const targetRank = 1;
+  const startRank = 47;
+  let animated = false;
+
+  function animateRank(){
+    if(animated) return;
+    animated = true;
+    serpCard.classList.add('in-view');
+
+    const duration = 1600;
+    const startTime = performance.now();
+
+    function tick(now){
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startRank - (startRank - targetRank) * eased);
+      rankNumber.textContent = current;
+      if(progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) animateRank();
+    });
+  }, { threshold: 0.4 });
+
+  observer.observe(serpCard);
+
+  // Send the contact form to Web3Forms so you get an email notification
+  const auditForm = document.getElementById('auditForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formStatus = document.getElementById('formStatus');
+
+  auditForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    formStatus.style.display = 'block';
+    formStatus.style.color = 'var(--text-dim)';
+    formStatus.textContent = '';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(auditForm)))
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        formStatus.style.color = 'var(--accent-green)';
+        formStatus.textContent = "Thanks — your request is in. I'll reply within 1 business day.";
+        auditForm.reset();
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch (err) {
+      formStatus.style.color = 'var(--accent-amber)';
+      formStatus.textContent = 'Something went wrong — please email hello@alexrivera.seo directly.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Request my free audit →';
+    }
+  });
+</script>
+
+</body>
+</html>
